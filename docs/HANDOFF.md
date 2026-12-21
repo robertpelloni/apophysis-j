@@ -120,6 +120,13 @@
 - Tier-3 baseline intact: `Thinlet`, `XForm`, `Renderer`, `Imager`, `JSTransform`, `Mutate`/`Adjust`, `Main`, `Apophysis` all present; IDEAS items stay warm, no cycles. Secrets sweep clean (no `api_key|secret_key|private-key` values in `src`, `pom.xml`, `.github`).
 - Open needs Robert (unchanged): live-vs-preview Mutate call, Phase-3 headless bootstrap decoupling, Muse.ai apophysis-j thread.
 
+## Loop 2026-12-21 — /loop 29m older-docs sweep (no code change, docs-only)
+- Clock 2026-12-21T12:01-05:00. Git: `git fetch origin --prune` clean (HEAD `9f698ff` = origin/main), fleet staging files left untracked. No tree changes since 11:48 live green (27/27 + E2E exit 0).
+- Tier-2 re-verified: Phase-1 anchors intact (`Mutate.java:173` `mutParamlist`, `Adjust.java:186` `adjustParamlist`); TODO/ROADMAP statuses still match.
+- Older docs: `docs/SESSION_SUMMARY.md` confirmed period-accurate June-era record (Ant→Maven, 8–9 test era) — no edit. `docs/UNIVERSAL_LLM_INSTRUCTIONS.md` omni-workspace scope still mismatched to this single archived repo — scoping stays held for Robert per prior loops, no unilateral rewrite.
+- Muse.ai debate + Mutate live-vs-preview + Phase-3 decoupling all still held for Robert.
+- Open needs Robert (unchanged): live-vs-preview Mutate call, Phase-3 headless bootstrap decoupling, Muse.ai apophysis-j thread, UNIVERSAL_LLM scoping.
+
 ## Test Outcome Summary & Post-Migration Validation
 - **Status:** PASS (9/9 Unit Tests Successful).
 - **Validation:** The codebase functions identically via `mvn verify` in headless/CI execution. The core math elements, UI XML parsing, script conversion, and decoupled ThreadTargets exhibit no regressions following the transition from Ant to Maven.
