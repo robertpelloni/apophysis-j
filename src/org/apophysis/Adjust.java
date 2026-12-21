@@ -129,6 +129,9 @@ public class Adjust extends MyThinlet implements Constants, ThreadTarget {
             break;
         }
 
+        buildAdjustParameterList();
+        updateAdjustParameterList();
+
     }
 
     /*****************************************************************************/
@@ -154,6 +157,136 @@ public class Adjust extends MyThinlet implements Constants, ThreadTarget {
         // Disabled because tabs are flattened into a scrollable panel
         // setInteger(find("PageControl"), "selected", index);
     }
+
+    /*****************************************************************************/
+
+    int getAdjustTriangleIndex() {
+        try {
+            int n = cp.nxforms;
+            if (n <= 0) {
+                return 0;
+            }
+            int tri = 0;
+            if (Global.editor != null) {
+                tri = Global.editor.selectedTriangle;
+            }
+            if (tri < 0) {
+                return 0;
+            }
+            if (tri >= n) {
+                return n - 1;
+            }
+            return tri;
+        } catch (Exception ex) {
+            return 0;
+        }
+    }
+
+    void buildAdjustParameterList() {
+        Object list = find("adjustParamlist");
+        if (list == null) {
+            return;
+        }
+
+        int kp = 0;
+
+        int nv = XForm.getNrVariations();
+        for (int i = 0; i < nv; i++) {
+            Variation variation = XForm.getVariation(i);
+            int np = variation.getNrParameters();
+            for (int j = 0; j < np; j++) {
+                Object label = createImpl("label");
+                setString(label, "text", variation.getParameterName(j) + " :  ");
+                setString(label, "name", "lblAdjParameter" + kp);
+                setString(label, "tooltip", variation.getName() + "." + variation.getParameterName(j));
+                setInteger(label, "weightx", 1);
+                setChoice(label, "alignment", "right");
+
+                Object field = createImpl("textfield");
+                setString(field, "name", "txtAdjParameter" + kp);
+                setString(field, "tooltip", "Edit " + variation.getName() + "." + variation.getParameterName(j) + " for triangle " + getAdjustTriangleIndex());
+                setInteger(field, "weightx", 1);
+
+                setMethod(field, "perform", "updateAdjustParameters()", getDesktop(), this);
+
+                add(list, label);
+                add(list, field);
+
+                kp++;
+            }
+        }
+
+    } // End of method buildAdjustParameterList
+
+    /*****************************************************************************/
+
+    void updateAdjustParameterList() {
+        try {
+            int tri = getAdjustTriangleIndex();
+            if (tri < 0 || tri >= cp.xform.length) {
+                return;
+            }
+            XForm xform = cp.xform[tri];
+            if (xform == null || xform.pvalues == null || xform.vars == null) {
+                return;
+            }
+
+            int kp = 0;
+
+            int nv = XForm.getNrVariations();
+            for (int i = 0; i < nv; i++) {
+                Variation variation = XForm.getVariation(i);
+                int np = variation.getNrParameters();
+                for (int j = 0; j < np; j++) {
+                    Object label = find("lblAdjParameter" + kp);
+                    Object field = find("txtAdjParameter" + kp);
+                    if (label != null && field != null && kp < xform.pvalues.length) {
+                        boolean ok = i < xform.vars.length && xform.vars[i] != 0;
+                        setColor(label, "foreground", ok ? Color.black : Color.gray);
+                        setBoolean(field, "enabled", ok);
+                        setString(field, "text", "" + xform.pvalues[kp]);
+                    }
+                    kp++;
+                }
+            }
+        } catch (Exception ex) {
+        }
+
+    } // End of method updateAdjustParameterList
+
+    /*****************************************************************************/
+
+    public void updateAdjustParameters() {
+        try {
+            int tri = getAdjustTriangleIndex();
+            if (tri < 0 || tri >= cp.xform.length) {
+                return;
+            }
+            XForm xform = cp.xform[tri];
+            if (xform == null || xform.pvalues == null) {
+                return;
+            }
+
+            int np = XForm.getNrParameters();
+            for (int i = 0; i < np && i < xform.pvalues.length; i++) {
+                try {
+                    Object field = find("txtAdjParameter" + i);
+                    if (field == null) {
+                        continue;
+                    }
+                    String s = getString(field, "text");
+                    double value = Double.parseDouble(s);
+                    xform.pvalues[i] = value;
+                } catch (Exception ex) {
+                }
+            }
+
+            updateAdjustParameterList();
+            updateFlame();
+        } catch (Exception ex) {
+        }
+
+    } // End of method updateAdjustParameters
 
     /*****************************************************************************/
 
@@ -660,6 +793,7 @@ public class Adjust extends MyThinlet implements Constants, ThreadTarget {
             resetting = false;
         }
 
+        updateAdjustParameterList();
         drawPreview();
 
     } // End of method updateDisplay

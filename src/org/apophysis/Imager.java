@@ -436,7 +436,11 @@ public class Imager implements Constants {
 		Graphics g = bimage.createGraphics();
 		g.setColor(bg);
 		g.fillRect(0, 0, width, height);
-		g.drawImage(getImage(), 0, 0, null);
+		// Toolkit-free: getBufferedImage() needs no display, unlike getImage().
+		BufferedImage flame = getBufferedImage();
+		if (flame != null) {
+			g.drawImage(flame, 0, 0, null);
+		}
 		if (watermark) {
 			drawWatermark(g, width, height);
 		}
@@ -523,7 +527,14 @@ public class Imager implements Constants {
 			return;
 		}
 
-		wimage = makeImageTransparent(wimage);
+		if (wimage instanceof BufferedImage) {
+			// Toolkit-free path: ImageIO.read always returns a
+			// BufferedImage, so the headless save path never touches
+			// Toolkit here. Legacy Image callers keep the method below.
+			wimage = makeImageTransparentBuffered((BufferedImage) wimage);
+		} else {
+			wimage = makeImageTransparent(wimage);
+		}
 
 		int w = wimage.getWidth(null);
 		int h = wimage.getHeight(null);
@@ -595,6 +606,25 @@ public class Imager implements Constants {
 
 	/*****************************************************************************/
 
+	/**
+	 * Headless-safe image access: builds a {@link BufferedImage} directly from
+	 * the rendered {@code pixels} without touching {@link Toolkit}, so the
+	 * {@code --headless --in/--out} save path works where no display exists.
+	 * Returns {@code null} when nothing has been rendered yet, mirroring
+	 * {@link #getImage()}.
+	 */
+	public BufferedImage getBufferedImage() {
+
+		if (pixels == null) {
+			return null;
+		}
+
+		BufferedImage bimage = new BufferedImage(width, height,
+				BufferedImage.TYPE_INT_RGB);
+		bimage.setRGB(0, 0, width, height, pixels, 0, width);
+		return bimage;
+	}
+
 	public Image getImage() {
 
 		if (pixels == null) {
@@ -607,6 +637,33 @@ public class Imager implements Constants {
 	}
 
 	/*****************************************************************************/
+
+	/**
+	 * Toolkit-free variant of {@link #makeImageTransparent(Image)} for the
+	 * headless save path: replaces opaque-black pixels with full
+	 * transparency using only {@link BufferedImage} pixel access, so no
+	 * display is needed. Returns {@code null} only when given {@code null}.
+	 */
+	BufferedImage makeImageTransparentBuffered(BufferedImage oldimage) {
+		if (oldimage == null) {
+			return null;
+		}
+
+		int w = oldimage.getWidth();
+		int h = oldimage.getHeight();
+		BufferedImage image = new BufferedImage(w, h,
+				BufferedImage.TYPE_INT_ARGB);
+		for (int y = 0; y < h; y++) {
+			for (int x = 0; x < w; x++) {
+				int pixel = oldimage.getRGB(x, y);
+				if (pixel == 0xFF000000) {
+					pixel = 0;
+				}
+				image.setRGB(x, y, pixel);
+			}
+		}
+		return image;
+	}
 
 	Image makeImageTransparent(Image oldimage) {
 		Image newimage = null;

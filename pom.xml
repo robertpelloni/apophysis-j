@@ -4,7 +4,7 @@
 
   <groupId>org.apophysis</groupId>
   <artifactId>apophysis-j</artifactId>
-  <version>2.10.20</version>
+  <version>2.10.31</version>
   <packaging>jar</packaging>
 
   <name>apophysis-j</name>
@@ -63,6 +63,15 @@
         <excludes>
           <exclude>test/**</exclude>
         </excludes>
+      </resource>
+      <!-- Bundle docs/VERSION.md at the classpath root (/VERSION.md) so
+           Constants.readVersion() can resolve it from the packaged jar
+           regardless of the working directory. -->
+      <resource>
+        <directory>docs</directory>
+        <includes>
+          <include>VERSION.md</include>
+        </includes>
       </resource>
     </resources>
     <plugins>

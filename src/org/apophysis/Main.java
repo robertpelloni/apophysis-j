@@ -578,7 +578,10 @@ public class Main extends MyThinlet implements Constants, ThreadTarget, DropTarg
 
     /*****************************************************************************/
 
-    List<ControlPoint> openXMLFile(String filename) {
+    // Static on purpose: flame parsing uses no UI state, so the
+    // --headless path and tests can reuse it without creating a Main
+    // (whose constructor builds a FrameLauncher display window).
+    static List<ControlPoint> openXMLFile(String filename) {
         List<ControlPoint> v;
 
         try (Reader r = Files.newBufferedReader(Paths.get(filename))) {
@@ -591,7 +594,7 @@ public class Main extends MyThinlet implements Constants, ThreadTarget, DropTarg
 
     /*****************************************************************************/
 
-    List<ControlPoint> readXML(Reader reader) {
+    static List<ControlPoint> readXML(Reader reader) {
         List<ControlPoint> mycps = new ArrayList<>();
 
         try (BufferedReader r = new BufferedReader(reader)) {
@@ -614,7 +617,7 @@ public class Main extends MyThinlet implements Constants, ThreadTarget, DropTarg
 
     /*****************************************************************************/
 
-    ControlPoint readControlPoint(BufferedReader r) throws Exception {
+    static ControlPoint readControlPoint(BufferedReader r) throws Exception {
         ControlPoint cp = null;
         String line = null;
         List<String> unknown = new ArrayList<>();
@@ -697,7 +700,7 @@ public class Main extends MyThinlet implements Constants, ThreadTarget, DropTarg
 
     /*****************************************************************************/
 
-    void appendUnknown(List<String> v, XmlTag tag) {
+    static void appendUnknown(List<String> v, XmlTag tag) {
         Iterator<String> e = tag.getUnreclaimedKeys();
         while (e.hasNext()) {
             String s = e.next();

@@ -77,6 +77,7 @@ public class Mutate extends MyThinlet implements Constants, ThreadTarget {
         launcher.setResizable(false);
 
         buildVariationMenu();
+        buildMutateParameterList();
 
         previewdensity = Global.prevLowQuality;
 
@@ -116,6 +117,7 @@ public class Mutate extends MyThinlet implements Constants, ThreadTarget {
         seed = initseed;
 
         randomSet();
+        updateMutateParameterList();
 
     }
 
@@ -139,6 +141,150 @@ public class Mutate extends MyThinlet implements Constants, ThreadTarget {
         setInteger(combo, "selected", 0);
 
     } // End of method buildVariationMenu
+
+    /*****************************************************************************/
+
+    int getMutateTriangleIndex() {
+        try {
+            if (cps == null || cps[0] == null) {
+                return 0;
+            }
+            int n = cps[0].nxforms;
+            if (n <= 0) {
+                return 0;
+            }
+            int tri = 0;
+            if (Global.editor != null) {
+                tri = Global.editor.selectedTriangle;
+            }
+            if (tri < 0) {
+                return 0;
+            }
+            if (tri >= n) {
+                return n - 1;
+            }
+            return tri;
+        } catch (Exception ex) {
+            return 0;
+        }
+    }
+
+    void buildMutateParameterList() {
+        Object list = find("mutParamlist");
+        if (list == null) {
+            return;
+        }
+
+        int kp = 0;
+
+        int nv = XForm.getNrVariations();
+        for (int i = 0; i < nv; i++) {
+            Variation variation = XForm.getVariation(i);
+            int np = variation.getNrParameters();
+            for (int j = 0; j < np; j++) {
+                Object label = createImpl("label");
+                setString(label, "text", variation.getParameterName(j) + " :  ");
+                setString(label, "name", "lblMutParameter" + kp);
+                setString(label, "tooltip", variation.getName() + "." + variation.getParameterName(j));
+                setInteger(label, "weightx", 1);
+                setChoice(label, "alignment", "right");
+
+                Object field = createImpl("textfield");
+                setString(field, "name", "txtMutParameter" + kp);
+                setString(field, "tooltip", "Edit " + variation.getName() + "." + variation.getParameterName(j) + " for triangle " + getMutateTriangleIndex());
+                setInteger(field, "weightx", 1);
+
+                setMethod(field, "perform", "updateMutateParameters()", getDesktop(), this);
+
+                add(list, label);
+                add(list, field);
+
+                kp++;
+            }
+        }
+
+    } // End of method buildMutateParameterList
+
+    /*****************************************************************************/
+
+    void updateMutateParameterList() {
+        try {
+            if (cps == null || cps[0] == null) {
+                return;
+            }
+            int tri = getMutateTriangleIndex();
+            if (tri < 0 || tri >= cps[0].xform.length) {
+                return;
+            }
+            XForm xform = cps[0].xform[tri];
+            if (xform == null || xform.pvalues == null || xform.vars == null) {
+                return;
+            }
+
+            int kp = 0;
+
+            int nv = XForm.getNrVariations();
+            for (int i = 0; i < nv; i++) {
+                Variation variation = XForm.getVariation(i);
+                int np = variation.getNrParameters();
+                for (int j = 0; j < np; j++) {
+                    Object label = find("lblMutParameter" + kp);
+                    Object field = find("txtMutParameter" + kp);
+                    if (label != null && field != null && kp < xform.pvalues.length) {
+                        boolean ok = i < xform.vars.length && xform.vars[i] != 0;
+                        setColor(label, "foreground", ok ? Color.black : Color.gray);
+                        setBoolean(field, "enabled", ok);
+                        setString(field, "text", "" + xform.pvalues[kp]);
+                    }
+                    kp++;
+                }
+            }
+        } catch (Exception ex) {
+        }
+
+    } // End of method updateMutateParameterList
+
+    /*****************************************************************************/
+
+    public void updateMutateParameters() {
+        try {
+            if (cps == null || cps[0] == null) {
+                return;
+            }
+            int tri = getMutateTriangleIndex();
+            if (tri < 0 || tri >= cps[0].xform.length) {
+                return;
+            }
+            XForm xform = cps[0].xform[tri];
+            if (xform == null || xform.pvalues == null) {
+                return;
+            }
+
+            if (Global.main != null) {
+                Global.main.updateUndo();
+            }
+
+            int np = XForm.getNrParameters();
+            for (int i = 0; i < np && i < xform.pvalues.length; i++) {
+                try {
+                    Object field = find("txtMutParameter" + i);
+                    if (field == null) {
+                        continue;
+                    }
+                    String s = getString(field, "text");
+                    double value = Double.parseDouble(s);
+                    xform.pvalues[i] = value;
+                } catch (Exception ex) {
+                }
+            }
+
+            updateMutateParameterList();
+            showMain();
+            showMutants();
+        } catch (Exception ex) {
+        }
+
+    } // End of method updateMutateParameters
 
     /*****************************************************************************/
 
@@ -268,6 +414,7 @@ public class Mutate extends MyThinlet implements Constants, ThreadTarget {
         interpolate();
         showMain();
         showMutants();
+        updateMutateParameterList();
 
     } // End of method updateDisplay
 
@@ -440,6 +587,7 @@ public class Mutate extends MyThinlet implements Constants, ThreadTarget {
         stopRendering();
         randomSet();
         showMutants();
+        updateMutateParameterList();
     } // End of method cmdTrendChange
 
     /*****************************************************************************/

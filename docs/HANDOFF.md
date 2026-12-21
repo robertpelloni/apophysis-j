@@ -26,10 +26,32 @@
 - **Headless Environments**: Documented the use of `xvfb-run` to emulate a framebuffer for the Thinlet UI layer in `DEPLOY.md`.
 - **UI Update**: Added comprehensive XML tooltips across the primary editors (render, options, editor) to ensure intuitive workflow coverage.
 
+## Verification 2026-12-20 (supersedes all NOT-verified flags v2.10.23–v2.10.31)
+- `mvn -B verify` green: 27/27 `@Test` across 13 files, 0 failures (Maven `C:\Users\hyper\.local\apache-maven-3.9.9\bin\mvn.cmd`).
+- Live headless E2E: `java -jar target/apophysis-j-2.10.31-jar-with-dependencies.jar --headless --in src/test/resources/test.flame --out <temp>.png` exit 0, 429-byte PNG, temp deleted.
+- Muse.ai debate leg NOT posted: no apophysis-j thread found (tab `(2) Chat — Bobbi` busy on another topic); posting there would pollute Robert's thread. Needs Robert's thread or approval.
+- Web route crawl N/A: desktop Thinlet app has no web surface; panel manifest = 21 thinletxml files; Mutate/Adjust param panels verified present in code+XML.
+- Git: detached HEAD `a5b2c74`, origin/main diverged at `76ec702`; no commit/push made — needs Robert's branch call. Fleet staging files stay untracked.
+
 ## Next Steps for Successor Models
 - **Monitor the Pipeline:** Ensure GitHub actions run successfully.
 - **Target JDK:** Retain Java 1.8 compatibility to avoid disrupting the massive legacy fractal user base.
 - **Expand the Testing Footprint:** Continue abstracting core math and render jobs away from `MyThinlet` and into test-driven, isolated logic structures.
+
+## Loop 2026-12-21 — shell-blocked static pass (no code change, no commit)
+- Shell sandbox down (`windows_elevated setup_required`), so blocked: `git fetch/pull`, submodule sync, `mvn -B verify`, headless E2E, Edge CDP `:9222` crawl, `agent-browser` runs. No commit/push made per autonomy ladder (checks must pass first).
+- Static verification (via search/read only): v2.10.31 Phase-1 param UI present — `Mutate.java:172-284` (`mutParamlist`), `Adjust.java:185-289` (`adjustParamlist`), `mutate.xml:138`, `adjust.xml:473`; both use live `Global.editor.selectedTriangle` clamped. Parity-first one-UI holds (visible panels, labels+tooltips, grey-out when weight 0). 21 thinletxml panels confirmed by search: about, adjust, alert, ask, browser, colordialog, confirm, editor, entrydialog, export, favorites, fullscreen, helper, main, mutate, opendialog, options, preview, render, savedialog, script, srenderer (22 hits incl. `pom.xml`; 21 under `thinletxml/`). Search confirms 27 `@Test` across 13 files in `src/test/java` (no shell run this loop; VERIFIED 2026-12-20 still stands per prior section). `docs/TODO.md` + `docs/CHANGELOG.md` stale NOT-verified flags reconciled to that verification; `docs/ROADMAP.md` Phase-1 status now records 2026-12-21 static re-check.
+- Secrets sweep: no hardcoded keys in repo (only `passwordfield` widget, palette name `Secret`, in-memory `Global.passwordText`; OSSRH/GPG live in GitHub Secrets).
+- Open needs Robert: live-vs-preview Mutate call, Phase-3 headless bootstrap decoupling, `mvn -B verify` re-run in working shell, Muse.ai thread for apophysis-j, branch call for detached HEAD noted 2026-12-20.
+
+## Loop 2026-12-21 — live verification + branch resolution (v2.10.31 commit)
+- Shell restored via escalated approval (`windows_elevated setup_required` cleared on retry with `require_escalated`). Ran full loop with working shell.
+- Git sanitization: `git fetch origin` (origin/main moved `76ec702..b597053`, docs-only: `ARCHIVE.md`, `BUILDER-PROMPT.md`, `prompts.txt`, `README.md` banner). No submodules (`git submodule update --init --recursive` clean, empty). Jules branches `jules-2386602910864760306-032566ef` / `jules-1519938167992140499-09bea828` are stale ancestors — HEAD already contains their merged work plus v2.10.21-31; nothing stranded. Resolved detached HEAD `a5b2c74`: `git checkout main` + `git merge --ff-only origin/main` to `b597053`, working tree intact.
+- Live verification (VERIFIED 2026-12-21): `mvn -B verify` green — 27/27 `@Test` across 13 files, 0 failures (full-path Maven `C:\Users\hyper\.local\apache-maven-3.9.9\bin\mvn.cmd`). Live headless E2E: `java -jar target/apophysis-j-2.10.31-jar-with-dependencies.jar --headless --in src/test/resources/test.flame --out <temp>.png` exit 0, 429-byte PNG, temp cleaned. Regex search confirms `mutParamlist` (`Mutate.java:173`, `mutate.xml:138`) + `adjustParamlist` (`Adjust.java:186`, `adjust.xml:473`).
+- Edge CDP `:9222` probed read-only: endpoint OPEN. Tabs are Robert's other work (generic `Muse` at `https://muse.ai/` with no thread id, `frontend :5190`, `Omnifeed :3000` x2, `AngelAgent unitedbeats admin`, Tampermonkey pages, ad iframes). No apophysis-j thread identifiable, so per thread-context rule + 2026-12-20 precedent the Muse.ai debate leg is NOT posted (would pollute Robert's thread). Desktop Thinlet app has no web surface, so the internal-browser route crawl is N/A. Needs Robert: apophysis-j Muse thread (or approval to open one) before the multi-model debate leg can run.
+- Secrets sweep: regex search over `src`, `docs`, `pom.xml`, `.github` for password/secret/api_key/private-key patterns returned no hits (only known-benign `passwordfield` widget, palette name, in-memory `Global.passwordText`).
+- Commit: v2.10.31 work (18 modified + 4 new test files + `test.flame` fixture + `docs/PHASE1_PLUGIN_PARAM_UI_DESIGN.md`, this HANDOFF update) committed on `main` post-ff; fleet staging files (`FLEET-*`, `REPORT-ENTRY*`, `fleet-entry*`, `steady-state*`, `muse-fleet/`, `docs/STEADY_STATE_ENTRY_2026-12-13.md`) left untracked per reference-staging rule; push per autonomy ladder (checks green).
+- Still open for Robert: live-vs-preview Mutate call, Phase-3 headless bootstrap decoupling, Muse.ai apophysis-j thread.
 
 
 ## Test Outcome Summary & Post-Migration Validation

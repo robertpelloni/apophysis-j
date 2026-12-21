@@ -44,8 +44,6 @@ public class Apophysis implements Constants {
 
             Global.randomGenerator = new Random();
 
-            Global.main = new Main(title, "/org/apophysis/thinletxml/main.xml", 800, 600);
-
             boolean headless = false;
             String inFile = null;
             String outFile = null;
@@ -64,7 +62,7 @@ public class Apophysis implements Constants {
                 System.out.println("Starting in Headless Mode...");
                 if (inFile != null && outFile != null) {
                     System.out.println("Loading flame: " + inFile);
-                    List<ControlPoint> flames = Global.main.openXMLFile(inFile);
+                    List<ControlPoint> flames = Main.openXMLFile(inFile);
                     if (flames != null && !flames.isEmpty()) {
                         ControlPoint cp = flames.get(0);
                         Renderer renderer = new Renderer(new ConsoleThreadTarget());
@@ -86,6 +84,10 @@ public class Apophysis implements Constants {
                 System.exit(0);
                 return;
             }
+
+            // GUI path only: constructing Main builds the FrameLauncher
+            // display window, so it must stay after the headless branch.
+            Global.main = new Main(title, "/org/apophysis/thinletxml/main.xml", 800, 600);
 
             Global.editor = new Editor("Editor", "/org/apophysis/thinletxml/editor.xml", 760, 556);
             Global.adjust = new Adjust("Adjust", "/org/apophysis/thinletxml/adjust.xml", 450, 380);

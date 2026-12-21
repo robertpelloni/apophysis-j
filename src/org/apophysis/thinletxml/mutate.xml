@@ -131,6 +131,17 @@
 			</combobox>
 
 		</panel>
+
+		<panel text="Variation Params" border="true" columns="1"
+			weightx="1" weighty="1" halign="fill" valign="fill"
+			>
+			<panel name="mutParamlist" columns="2"
+				top="5" gap="2"
+				scrollable="true"
+				weightx="1" weighty="1"
+				halign="fill" valign="fill"
+				/>
+		</panel>
 		
 		<panel columns="1" weightx="1" weighty="1"
 			halign="fill" valign="fill"

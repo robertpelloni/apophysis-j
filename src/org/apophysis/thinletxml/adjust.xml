@@ -464,6 +464,21 @@
 			</panel>
 		</panel>
 
+		<panel name="TabSheet5" text="  Params  " border="true" >
+			<panel weightx="1" weighty="1" halign="fill" valign="fill"
+				columns="1" top="20" gap="5" bottom="5" left="5" right="5" >
+				<label text="Variation parameters (all triangles)"
+					tooltip="Edit raw variation parameters for the working flame; each row maps to one plugin parameter"
+					/>
+				<panel name="adjustParamlist" columns="2"
+					top="5" gap="2"
+					scrollable="true"
+					weightx="1" weighty="1"
+					halign="fill" valign="fill"
+					/>
+			</panel>
+		</panel>
+
 	</panel>
 	
 </panel>

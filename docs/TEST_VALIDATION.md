@@ -1,6 +1,15 @@
 # Automated Test Validation Report
 
-## Overview
+> VERIFIED 2026-12-20: `mvn -B verify` green — 27/27 `@Test` methods across
+> 13 test files, 0 failures/errors/skips (surefire-reports read this session;
+> Maven `C:\Users\hyper\.local\apache-maven-3.9.9\bin\mvn.cmd`, JDK 21 running
+> a Java 8-target build). Counts 1+2+1+1+2+6+7+1+1+1+1+2+1=27 match CHANGELOG
+> v2.10.30 expectation. Historical note: 2026-12-13 cycles were UNVERIFIED
+> (shell sandbox down); the v2.10.19-era sections below remain historical.
+> Live re-verified 2026-12-21: same 27/27 green + headless CLI E2E exit 0
+> (429-byte PNG, cleaned); see `docs/HANDOFF.md`.
+
+## Overview (historical, v2.10.19-v2.10.20 era)
 This report confirms the successful initialization and execution of the automated unit testing phase introduced during the codebase modernization cycle.
 
 ## Test Execution State

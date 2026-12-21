@@ -1,6 +1,10 @@
-# Automated Test Failure Analysis Report
+# Automated Test Failure Analysis Report (historical, v2.10.20 era — SUPERSEDED)
 
-## Status
+> STATUS 2026-12-21: live re-verified — `mvn -B verify` 27/27 green (13 files),
+> 0 failures. Historical body below (v2.10.20 era: 9 tests) is preserved
+> unchanged and SUPERSEDED as a current-status document; see `docs/HANDOFF.md`.
+
+## Status (historical)
 **GREEN (0 Failures / 0 Errors)**
 
 ## Execution Metrics

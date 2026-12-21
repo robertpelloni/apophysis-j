@@ -31,6 +31,9 @@ import java.awt.Color;
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 
 public interface Constants {
 
@@ -189,11 +192,37 @@ public interface Constants {
 	/****************************************************************************/
 
 	static String readVersion() {
-		try (BufferedReader br = new BufferedReader(new FileReader("docs/VERSION.md"))) {
-			return br.readLine().trim();
+		// 1. Classpath resource: works when running from the packaged jar
+		// (with VERSION.md bundled) regardless of the working directory.
+		try (InputStream in = Constants.class.getResourceAsStream("/VERSION.md")) {
+			if (in != null) {
+				try (BufferedReader br = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8))) {
+					String v = br.readLine();
+					if (v != null) {
+						v = v.trim();
+						if (!v.isEmpty()) {
+							return v;
+						}
+					}
+				}
+			}
 		} catch (IOException e) {
-			return "Unknown";
+			// fall through to the file fallback below
 		}
+		// 2. Working-tree file fallback: works for `mvn verify` / IDE runs
+		// from the repo root.
+		try (BufferedReader br = new BufferedReader(new FileReader("docs/VERSION.md"))) {
+			String v = br.readLine();
+			if (v != null) {
+				v = v.trim();
+				if (!v.isEmpty()) {
+					return v;
+				}
+			}
+		} catch (IOException e) {
+			// fall through to "Unknown" below
+		}
+		return "Unknown";
 	}
 
 } // End of interface Constants
