@@ -69,6 +69,13 @@
 - Static: 27 `@Test` across 13 files confirmed by search; `mutParamlist` in `Mutate.java` + `mutate.xml` present. Secrets: no new sweep this loop beyond prior clean state; no credentials touched.
 - Open needs Robert (unchanged): live-vs-preview Mutate call, Phase-3 headless bootstrap decoupling, Muse.ai apophysis-j thread.
 
+## Loop 2026-12-21 — /loop 29m pass (no code change)
+- Shell via escalated approval (plain shell `windows_elevated setup_required`). Git: `git fetch origin` clean (HEAD `f838bce` = origin/main), `git submodule update --init --recursive` clean (no submodules), fleet staging files left untracked.
+- Live VERIFIED 2026-12-21: `mvn -B verify` BUILD SUCCESS — 27/27 `@Test` across 13 files, 0 failures (03:37 min). Headless E2E: `java -jar target/apophysis-j-2.10.31-jar-with-dependencies.jar --headless --in src/test/resources/test.flame --out <temp>.png` exit 0, 429-byte PNG, temp cleaned.
+- Edge CDP `:9222` probed read-only: 56 tabs, exactly 1 Muse tab at generic `https://muse.ai/` (title `Muse`, no thread id). No apophysis-j thread context, so Muse.ai debate leg NOT posted per thread-context rule. Desktop Thinlet app has no web surface, so route crawl N/A.
+- Static: 27 `@Test` across 13 files confirmed by search; `mutParamlist` (`Mutate.java:173`, `mutate.xml:138`) + `adjustParamlist` (`Adjust.java:186`, `adjust.xml:473`); 22 thinletxml panels. Secrets: benign only (`passwordfield` widget, in-memory `Global.passwordText`, GitHub Secrets refs); no values touched.
+- Open needs Robert (unchanged): live-vs-preview Mutate call, Phase-3 headless bootstrap decoupling, Muse.ai apophysis-j thread.
+
 ## Test Outcome Summary & Post-Migration Validation
 - **Status:** PASS (9/9 Unit Tests Successful).
 - **Validation:** The codebase functions identically via `mvn verify` in headless/CI execution. The core math elements, UI XML parsing, script conversion, and decoupled ThreadTargets exhibit no regressions following the transition from Ant to Maven.
