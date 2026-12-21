@@ -54,6 +54,13 @@
 - Still open for Robert: live-vs-preview Mutate call, Phase-3 headless bootstrap decoupling, Muse.ai apophysis-j thread.
 
 
+## Loop 2026-12-21 — shell recovered, live verification (docs-only commit)
+- Shell initially down (`windows_elevated setup_required`), recovered via escalated approval. Static checks from blocked phase preserved: 27 `@Test` across 13 files, `mutParamlist` (`Mutate.java:173`, `mutate.xml:138`) + `adjustParamlist` (`Adjust.java:186`, `adjust.xml:473`), secrets sweep clean.
+- Git: `git fetch origin` clean (no new upstream; HEAD `56e8256` already ahead of origin/main docs commit `b597053`); `git submodule update --init --recursive` clean (no submodules). On `main`, tracking `origin/main`. Fleet staging files left untracked.
+- Live VERIFIED 2026-12-21: `mvn -B verify` 27/27 green, 0 failures; headless E2E `java -jar target/apophysis-j-2.10.31-jar-with-dependencies.jar --headless --in src/test/resources/test.flame --out <temp>.png` exit 0, 429-byte PNG, temp cleaned.
+- Edge CDP `:9222` probed read-only: 43 tabs, no apophysis-j Muse.ai thread (titles: generic `Muse`, `frontend`, `Omnifeed`, `AngelAgent`, `RealEstateCRM`, `Borg`, `HyperNexus`, Tampermonkey/ads). Per thread-context rule the Muse.ai debate leg is NOT posted. Desktop Thinlet app has no web surface, so route crawl is N/A.
+- Open needs Robert (unchanged): live-vs-preview Mutate call, Phase-3 headless bootstrap decoupling, Muse.ai apophysis-j thread.
+
 ## Test Outcome Summary & Post-Migration Validation
 - **Status:** PASS (9/9 Unit Tests Successful).
 - **Validation:** The codebase functions identically via `mvn verify` in headless/CI execution. The core math elements, UI XML parsing, script conversion, and decoupled ThreadTargets exhibit no regressions following the transition from Ant to Maven.
