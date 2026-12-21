@@ -90,6 +90,14 @@
 - Static parity check via read: `mutParamlist` (`Mutate.java:173`, `mutate.xml:138`, tooltips + right-aligned labels, `perform=updateMutateParameters()`) and `adjustParamlist` (`Adjust.java:186`, `adjust.xml:473`, `TabSheet5` Params, `perform=updateAdjustParameters()`) both present on the single visible surface. Secrets sweep clean (no `password|api_key|secret_key|private_key` hits in `src`, `docs`, `pom.xml`).
 - Open needs Robert (unchanged): live-vs-preview Mutate call, Phase-3 headless bootstrap decoupling, Muse.ai apophysis-j thread.
 
+## Loop 2026-12-21 — /loop 29m pass (no code change, docs-only)
+- Shell via escalated approval (first call `windows_elevated setup_required`, recovered on retry with `require_escalated`). Git: `git fetch origin --prune` clean (HEAD in sync with origin/main, no ahead/behind), `git submodule update --init --recursive` clean (no submodules), fleet staging files (`FLEET-*`, `REPORT-ENTRY*`, `fleet-entry*`, `steady-state*`, `muse-fleet/`, `docs/STEADY_STATE_ENTRY_2026-12-13.md`) left untracked per reference-staging rule.
+- Live VERIFIED 2026-12-21: `mvn -B verify` BUILD SUCCESS — 27/27 `@Test` across 13 files, 0 failures. Headless E2E: `java -jar target/apophysis-j-2.10.31-jar-with-dependencies.jar --headless --in src/test/resources/test.flame --out <temp>.png` exit 0, 429-byte PNG, temp cleaned.
+- Edge CDP `:9222` probed read-only with titles: 37 tabs, exactly 1 Muse tab at generic `https://muse.ai/` (title `Muse`, no thread id). No apophysis-j thread context, so Muse.ai debate leg NOT posted per thread-context rule (posting into Robert's generic tab would pollute it). Desktop Thinlet app has no web surface, so route crawl N/A.
+- Static: 27 `@Test` hits confirmed by search (13 files); `mutParamlist` (`Mutate.java:172-194` `find`, `mutate.xml:138`) + `adjustParamlist` (`Adjust.java:186`, `adjust.xml:473`) present. Secrets sweep clean (case-insensitive `password` search: only benign Thinlet `passwordfield` widget + prompt-doc mentions; no values).
+- Portfolio tiers (single-project CWD): Tier 1 build/headless/tests green; Tier 2 Phase-1 param UI done, awaiting Robert calls; Tier 3 long-horizon ideas (`docs/IDEAS.md`: JavaFX, GraalVM, web port) warm, no cycles this loop.
+- Open needs Robert (unchanged): live-vs-preview Mutate call, Phase-3 headless bootstrap decoupling, Muse.ai apophysis-j thread.
+
 ## Test Outcome Summary & Post-Migration Validation
 - **Status:** PASS (9/9 Unit Tests Successful).
 - **Validation:** The codebase functions identically via `mvn verify` in headless/CI execution. The core math elements, UI XML parsing, script conversion, and decoupled ThreadTargets exhibit no regressions following the transition from Ant to Maven.
