@@ -145,3 +145,11 @@
 - Edge CDP `:9222` probed read-only: 38 tabs, exactly 1 Muse tab at generic `https://muse.ai/` (no thread id). No apophysis-j thread context, so Muse.ai debate leg NOT posted per thread-context rule. Desktop Thinlet app has no web surface, so route crawl N/A.
 - Static: `mutParamlist` (`Mutate.java:173`) + `adjustParamlist` (`Adjust.java:186`) present. Secrets sweep clean (no `api_key|secret_key|private_key` hits in `src`, `pom.xml`).
 - Open needs Robert (unchanged): live-vs-preview Mutate call, Phase-3 headless bootstrap decoupling, Muse.ai apophysis-j thread.
+
+## Loop 2026-12-21 — /loop 29m pass (live verification, docs-only)
+- Shell via escalated approval (initial plain-shell `windows_elevated setup_required`, recovered). Git: `git fetch origin --prune` clean (HEAD `1f6eb12` = origin/main), `git submodule update --init --recursive` clean (no submodules), fleet staging files left untracked.
+- Live VERIFIED 2026-12-21: `mvn -B verify` BUILD SUCCESS — 27/27 `@Test` across 13 files, 0 failures (01:56 min). Headless E2E: `java -jar target/apophysis-j-2.10.31-jar-with-dependencies.jar --headless --in src/test/resources/test.flame --out <temp>.png` exit 0, 429-byte PNG, temp cleaned.
+- Edge CDP `:9222` probed read-only: 39 tabs, exactly 1 Muse tab at generic `https://muse.ai/` (no thread id). No apophysis-j thread context, so Muse.ai debate leg NOT posted per thread-context rule. Desktop Thinlet app has no web surface, so route crawl N/A.
+- Gap/secrets: TODO/FIXME sweep 0 hits; secrets sweep clean (only HANDOFF historical mentions, no values in `src`/`docs`/`pom.xml`).
+- Portfolio: single-project CWD, ARCHIVED reference module — no code change; Tier 1 green, Tier 2 awaiting Robert calls, Tier 3 warm.
+- Open needs Robert (unchanged): live-vs-preview Mutate call, Phase-3 headless bootstrap decoupling, Muse.ai apophysis-j thread.
