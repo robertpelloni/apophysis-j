@@ -153,3 +153,22 @@
 - Gap/secrets: TODO/FIXME sweep 0 hits; secrets sweep clean (only HANDOFF historical mentions, no values in `src`/`docs`/`pom.xml`).
 - Portfolio: single-project CWD, ARCHIVED reference module — no code change; Tier 1 green, Tier 2 awaiting Robert calls, Tier 3 warm.
 - Open needs Robert (unchanged): live-vs-preview Mutate call, Phase-3 headless bootstrap decoupling, Muse.ai apophysis-j thread.
+
+## Loop 2026-12-21 — /loop 29m pass (live build + E2E green, docs-only, no push)
+- Shell recovered via escalated approval. Git read-only: `main` in sync with `origin/main`, no submodules; local edits to `docs/ROADMAP.md` + `docs/TODO.md` (gap audit + open-calls section) plus this HANDOFF entry stay uncommitted/unpushed.
+- Live VERIFIED 2026-12-21: `mvn -B verify` BUILD SUCCESS — 27/27 `@Test` across 13 files, 0 failures (04:58 min, finished 17:24-05:00). Headless E2E: `--headless --in src/test/resources/test.flame --out <temp>.png` exit 0, 429-byte PNG, temp cleaned.
+- Edge CDP `:9222` probe BLOCKED this loop: escalated shell approved for git/mvn/jar runs, but the CDP loopback probe was denied (headless run, no approver). No tabs opened/closed. Muse.ai debate leg NOT posted (no apophysis-j thread context + external-send hold). Desktop Thinlet app has no web surface, so route crawl stays N/A.
+- Static: `mutParamlist` (`Mutate.java:172`, `mutate.xml`) + `adjustParamlist` (`Adjust.java:185`, `adjust.xml`) present; `XForm.java:366` `URLClassLoader` plugin path present; `Imager.java:440`/`616` Toolkit-free `getBufferedImage()` present. Secrets: no values in tree.
+- Open needs Robert (unchanged): live-vs-preview Mutate call, Phase-3 headless bootstrap decoupling + Java 8 retention, Muse.ai apophysis-j thread, push call for the doc edits.
+
+## Loop 2026-12-21 — /loop 29m pass (shell-blocked static stewardship, no code change)
+- Shell BLOCKED this loop (`sandbox enforcement unavailable: windows_elevated setup_required` on first powershell call; per tool guidance no retry). So blocked live: `git fetch/pull`, submodule sync, `mvn -B verify`, headless E2E, Edge CDP `:9222` probe, `agent-browser` runs. No commit/push per autonomy ladder (checks must pass first).
+- Static VERIFIED via read/search only: `mutParamlist` in `Mutate.java` + `mutate.xml`, `adjustParamlist` in `Adjust.java` + `adjust.xml`; 22 thinletxml panels by glob; 13 test files with `@Test` confirmed by search; TODO/FIXME sweep 0 hits in `Mutate.java`/`Adjust.java`/`Imager.java`/`Main.java`; secrets sweep `api_key|secret_key|private_key` only in `docs/HANDOFF.md` historical mentions, no values in tree.
+- Portfolio: single-project CWD, ARCHIVED reference module per `ARCHIVE.md`/`README.md` — no code change; Tier 1 build/headless prior green stands (no live re-run), Tier 2 Phase-1 UI done awaiting Robert calls, Tier 3 warm. TODO/ROADMAP statuses still match.
+- Open needs Robert (unchanged): live-vs-preview Mutate call, Phase-3 headless bootstrap decoupling, Muse.ai apophysis-j thread.
+
+## Loop 2026-12-21 — /loop 29m pass (shell-blocked static stewardship, no code change)
+- Shell BLOCKED this loop (`sandbox enforcement unavailable: windows_elevated setup_required`; no retry per tool guidance). Blocked live: `git fetch/pull`, submodule sync, `mvn -B verify`, headless E2E, Edge CDP `:9222` probe, `agent-browser` runs. No commit/push per autonomy ladder.
+- Static VERIFIED via read/search only: 27 `@Test` across 13 files; `mutParamlist` (`Mutate.java:173`, `mutate.xml:138`) + `adjustParamlist` (`Adjust.java:186`, `adjust.xml:473`); 22 thinletxml panels by glob; TODO/FIXME 0 hits (Mutate/Adjust/Imager/Main); secrets `api_key|secret_key|private_key` 0 hits in `src`/`pom.xml`/`.github`, `password` benign only.
+- Portfolio: single-project CWD, ARCHIVED reference module — no code change; Tier 1 prior green stands, Tier 2 awaiting Robert calls, Tier 3 warm. TODO/ROADMAP match.
+- Open needs Robert (unchanged): live-vs-preview Mutate call, Phase-3 headless bootstrap decoupling, Muse.ai apophysis-j thread.

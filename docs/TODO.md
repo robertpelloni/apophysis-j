@@ -12,3 +12,8 @@
 - [x] (code done; VERIFIED 2026-12-20, live re-verified 2026-12-21: `mvn -B verify` 27/27 green) `Main` parse helpers (`openXMLFile`, `readXML`, `readControlPoint`, `appendUnknown`) are now static; then move headless arg parsing ahead of `new Main()` in `Apophysis.main`.
 - [x] (VERIFIED 2026-12-20, live re-verified 2026-12-21: `mvn -B verify` 27/27 green) Moved headless arg parsing ahead of `new Main()` in `Apophysis.main` (headless path uses static `Main.openXMLFile`, no display window constructed; GUI order unchanged). Remaining open: full `Renderer`/`Imager` AWT decoupling (Roadmap Phase 3, needs Robert's design call).
 - [x] (VERIFIED 2026-12-20, live re-verified 2026-12-21: `mvn -B verify` 27/27 green) Delegated the `FlameFileTest` mirror loop to `Main.readControlPoint` (it duplicated the scan and had drifted: missing `palette`/`colors` branches and `appendUnknown`). Remaining open: headless-bootstrap Phase-3 design call.
+
+## Open Design Calls (need Robert — gap audit 2026-12-21, static only, live shell blocked)
+- [ ] Mutate live-vs-preview param edit target (`docs/PHASE1_PLUGIN_PARAM_UI_DESIGN.md` open call).
+- [ ] Phase-3 full `Renderer`/`Imager` AWT decoupling + Java 8 retention vs modern Java (VISION tension).
+- [ ] Muse.ai apophysis-j thread for multi-model debate leg (no thread context; generic tab must not be polluted).

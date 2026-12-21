@@ -28,3 +28,4 @@
 ### Phase 3: Headless Image Rendering Implementation
 - Abstract the `Imager` and `Renderer` classes entirely from the `java.awt.Toolkit` dependencies where possible.
 - Currently, `HeadlessRendererTarget` enables processing, but the actual image generation (PNG/JPG exports) still heavily hooks into `BufferedImage` and AWT threads. Decouple these processes to allow scalable native rendering on cloud infrastructure without requiring `xvfb-run`.
+- Gap audit 2026-12-21 (static, live build blocked by shell sandbox): `Imager.java:440`/`616` Toolkit-free `getBufferedImage()` present, `XForm.java:366` `URLClassLoader` plugin path present, `Mutate.java:172`/`Adjust.java:185` param lists present; full `Renderer`/`Imager` AWT decoupling still open (needs Robert design call).
