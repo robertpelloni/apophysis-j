@@ -235,3 +235,11 @@
 - Edge CDP `:9222` probed read-only: 33 total tabs / 19 page tabs; exactly 1 Muse tab at generic `https://muse.ai/` (title `Muse`, no thread id). No apophysis-j thread context, so Muse.ai debate leg NOT posted per thread-context rule. Desktop Thinlet app has no web surface, so route crawl N/A.
 - Static: 27 `@Test` confirmed by search; `mutParamlist` (`Mutate.java:173`, `mutate.xml:138`) + `adjustParamlist` (`Adjust.java:186`, `adjust.xml:473`) present. Secrets: `api_key|secret_key|private_key` 0 hits in `src`/`pom.xml`/`.github`; no values touched.
 - Open needs Robert (unchanged): live-vs-preview Mutate call, Phase-3 headless bootstrap decoupling, Muse.ai apophysis-j thread.
+
+## Loop 2026-12-22 — /loop 29m pass (live VERIFIED 04:01-05:00, docs-only)
+- Shell first BLOCKED (`sandbox enforcement unavailable: windows_elevated setup_required`), recovered via `require_escalated`. Git: `git fetch origin --prune` clean (main tracks origin/main, 0 ahead/behind), `git submodule update --init --recursive` clean (no submodules), fleet staging files left untracked.
+- Live VERIFIED 2026-12-22: `mvn -B verify` BUILD SUCCESS — 27/27 `@Test` across 13 files, 0 failures (01:36 min, finished 04:01:33-05:00). Headless E2E: `--headless --in src/test/resources/test.flame --out <temp>.png` exit 0, 429-byte PNG, temp cleaned.
+- Edge CDP `:9222` probed read-only: 33 tabs total; exactly 1 Muse tab `Chat - Bobbi` at generic `https://muse.ai/` (no thread id). No apophysis-j thread context, so Muse.ai debate leg NOT posted per thread-context rule. Desktop Thinlet app has no web surface, so route crawl N/A.
+- Static: 27 `@Test` confirmed by search; TODO/FIXME 1 benign hit only (`BASE64DecoderStream.java:250` sticky-EOF comment); `api_key|secret_key|private_key` 0 hits in `src`/`pom.xml`/`.github`; `docs/VERSION.md` 2.10.31.
+- Portfolio: single-project CWD, ARCHIVED reference module per `ARCHIVE.md` — no code change; Tier 1 green, Tier 2 awaiting Robert calls, Tier 3 warm.
+- Open needs Robert (unchanged): live-vs-preview Mutate call, Phase-3 headless bootstrap decoupling, Muse.ai apophysis-j thread.
