@@ -222,6 +222,13 @@
 - Secrets: `api_key|secret_key|private_key` 0 hits in `src`/`pom.xml`/core docs; no values touched.
 - Open needs Robert (unchanged): live-vs-preview Mutate call, Phase-3 headless bootstrap decoupling, Muse.ai apophysis-j thread.
 
+## Loop 2026-12-22 — /loop 29m pass (03:18-05:00, escalated shell, live VERIFIED, docs-only)
+- Shell first BLOCKED (`sandbox enforcement unavailable: windows_elevated setup_required`), recovered via `require_escalated`. Git: `git fetch origin --prune` clean (main tracks origin/main), `git submodule update --init --recursive` clean (no submodules), fleet staging files left untracked per reference-staging rule.
+- Live VERIFIED 2026-12-22: `mvn -B verify` BUILD SUCCESS — 27/27 `@Test` across 13 files, 0 failures (42.9s, finished 03:18:32-05:00). Headless E2E: `--headless --in src/test/resources/test.flame --out <temp>.png` exit 0, 429-byte PNG, temp cleaned.
+- Edge CDP `:9222` read-only: 32 tabs, exactly 1 Muse tab at generic `https://muse.ai/` (no thread id); debate leg NOT posted per thread-context rule + external-send hold. Desktop Thinlet app has no web surface, so route crawl N/A.
+- Static: 27 `@Test` by search; `mutParamlist` (`Mutate.java:173`, `mutate.xml:138`) + `adjustParamlist` (`Adjust.java:186`, `adjust.xml:473`); secrets 0 hits (`api_key|secret_key|private_key` in `src` java); pre-existing `Main.java:1693` `// todo ...` stub left untouched per ARCHIVE.md.
+- Portfolio: single-project ARCHIVED reference module — no code change; Tier 1 green, Tier 2 awaiting Robert calls, Tier 3 warm. Open needs Robert: live-vs-preview Mutate call, Phase-3 decoupling, Muse.ai thread.
+
 ## Loop 2026-12-22 — /loop 29m pass (shell recovered via escalated approval, live VERIFIED 02:39-05:00, docs-only)
 - Shell first BLOCKED (`sandbox enforcement unavailable: windows_elevated setup_required`), recovered via `require_escalated` minimal check. Git: `git fetch origin --prune` clean (HEAD in sync with origin/main), `git submodule update --init --recursive` clean (no submodules), fleet staging files left untracked.
 - Live VERIFIED 2026-12-22: `mvn -B verify` BUILD SUCCESS — 27/27 `@Test` across 13 files, 0 failures (02:18 min, finished 02:39:03-05:00). Headless E2E: `java -jar target/apophysis-j-2.10.31-jar-with-dependencies.jar --headless --in src/test/resources/test.flame --out <temp>.png` exit 0, 429-byte PNG, temp cleaned.
