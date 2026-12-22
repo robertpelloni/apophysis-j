@@ -243,3 +243,17 @@
 - Static: 27 `@Test` confirmed by search; TODO/FIXME 1 benign hit only (`BASE64DecoderStream.java:250` sticky-EOF comment); `api_key|secret_key|private_key` 0 hits in `src`/`pom.xml`/`.github`; `docs/VERSION.md` 2.10.31.
 - Portfolio: single-project CWD, ARCHIVED reference module per `ARCHIVE.md` — no code change; Tier 1 green, Tier 2 awaiting Robert calls, Tier 3 warm.
 - Open needs Robert (unchanged): live-vs-preview Mutate call, Phase-3 headless bootstrap decoupling, Muse.ai apophysis-j thread.
+
+## Loop 2026-12-22 — /loop 29m pass (shell-blocked static stewardship, no code change, docs-only)
+- Shell BLOCKED this loop (`sandbox enforcement unavailable: windows_elevated setup_required` on `muse.powershell`; per tool guidance no retry, no shell fallback). Blocked live: `git fetch/pull`, submodule sync, `mvn -B verify`, headless E2E. No commit/push per autonomy ladder (checks must pass first).
+- Static VERIFIED via search/read only: 13 test files with `@Test` (`ApophysisTest`, `FlameFileTest`, `GlobalTest`, `HeadlessRendererTargetTest`, `HeadlessRenderIntegrationTest`, `ImagerHeadlessTest`, `JSTransformTest`, `PivotTest`, `RendererTest`, `ScriptConverterTest`, `ThinletTest`, `TriangleTest`, `VariationTest`); 22 thinletxml panels by glob (about through srenderer); `mutParamlist` (`Mutate.java`, `thinletxml/mutate.xml`) + `adjustParamlist` (`Adjust.java`, `thinletxml/adjust.xml`) present; `api_key|secret_key|private_key` 0 value-hits in tree (only historical mentions in `docs/HANDOFF.md`); `docs/VERSION.md` 2.10.31. TODO/ROADMAP/CHANGELOG statuses still match; no core-doc edit needed beyond this entry.
+- Edge CDP `:9222` probed read-only via `web_fetch http://127.0.0.1:9222/json/list` (200 OK): 1 Muse tab `Chat — Bobbi` at `https://muse.ai/thread/841f6c0d-2015-4b6a-8c8f-d60831b05252` (thread id present, project context unverified). No apophysis-j thread context verified, so Muse.ai debate leg NOT posted per thread-context rule + external-send hold; no tabs opened/closed. Desktop Thinlet app has no web surface, so route crawl stays N/A.
+- Portfolio: single-project CWD, ARCHIVED reference module per `ARCHIVE.md` — no code change; Tier 1 prior green stands (no live re-run this loop), Tier 2 Phase-1 UI done awaiting Robert calls, Tier 3 `docs/IDEAS.md` warm, no cycles.
+- Open needs Robert (unchanged): live-vs-preview Mutate call, Phase-3 headless bootstrap decoupling + Java 8 retention, Muse.ai apophysis-j thread (or approval to open one).
+## Loop 2026-12-22 - /loop 29m pass (escalated shell, live VERIFIED 05:17-05:00, docs-only)
+
+- Clock 2026-12-22T05:14-05:00 (shell recovered via require_escalated). Git: fetch origin prune clean (main tracks origin/main, 0 ahead/behind), submodule update clean (no submodules), fleet staging files left untracked.
+- Live VERIFIED 2026-12-22: mvn -B verify BUILD SUCCESS - 27/27 @Test across 13 files, 0 failures (01:57 min, finished 05:17:53-05:00). Headless E2E: headless in test.flame out temp.png exit 0, 429-byte PNG, temp cleaned.
+- Edge CDP :9222 read-only: 35 tabs; exactly 1 Muse tab Chat - Bobbi at thread 841f6c0d-2015-4b6a-8c8f-d60831b05252 (project context unverified). Debate leg NOT posted per thread-context rule; no tabs opened/closed. Desktop Thinlet app has no web surface, so route crawl N/A.
+- Static: mutParamlist + adjustParamlist present; 22 thinletxml panels; api_key/secret_key/private_key 0 value-hits.
+- Open needs Robert (unchanged): live-vs-preview Mutate call, Phase-3 decoupling + Java 8 retention, Muse.ai apophysis-j thread (or approval to open one).
