@@ -257,3 +257,10 @@
 - Edge CDP :9222 read-only: 35 tabs; exactly 1 Muse tab Chat - Bobbi at thread 841f6c0d-2015-4b6a-8c8f-d60831b05252 (project context unverified). Debate leg NOT posted per thread-context rule; no tabs opened/closed. Desktop Thinlet app has no web surface, so route crawl N/A.
 - Static: mutParamlist + adjustParamlist present; 22 thinletxml panels; api_key/secret_key/private_key 0 value-hits.
 - Open needs Robert (unchanged): live-vs-preview Mutate call, Phase-3 decoupling + Java 8 retention, Muse.ai apophysis-j thread (or approval to open one).
+
+## Loop 2026-12-22 — /loop 29m pass (escalated shell, live VERIFIED 05:57-05:00, docs-only)
+- Clock 2026-12-22T05:57-05:00 (plain shell `windows_elevated setup_required`, recovered via `require_escalated`). Git: `git fetch origin --prune` clean (main tracks origin/main, 0 ahead/behind), `git submodule update --init --recursive` clean (no submodules), fleet staging files left untracked.
+- Live VERIFIED 2026-12-22: `mvn -B verify` BUILD SUCCESS — 27/27 `@Test` across 13 files, 0 failures (38.098s, finished 05:57:48-05:00). Headless E2E: `java -jar target/apophysis-j-2.10.31-jar-with-dependencies.jar --headless --in src/test/resources/test.flame --out <temp>.png` exit 0, 429-byte PNG, temp cleaned.
+- Edge CDP `:9222` probed read-only via `web_fetch` 200 OK: exactly 1 Muse tab `Chat — Bobbi` at thread `841f6c0d-2015-4b6a-8c8f-d60831b05252` (project context unverified). No apophysis-j thread context, so Muse.ai debate leg NOT posted per thread-context rule + external-send hold; no tabs opened/closed. Desktop Thinlet app has no web surface, so route crawl N/A.
+- Static: `buildMutateParameterList` (`Mutate.java:172`) + `buildAdjustParameterList` (`Adjust.java:185`) present; `pom.xml:7` 2.10.31 matches `docs/VERSION.md` 2.10.31; TODO/FIXME 1 benign hit only (`BASE64DecoderStream.java:250` sticky-EOF comment); `api_key|secret_key|private_key` 0 hits in `src`/`pom.xml`; 27 `@Test` confirmed live via surefire output.
+- Open needs Robert (unchanged): live-vs-preview Mutate call, Phase-3 decoupling + Java 8 retention, Muse.ai apophysis-j thread (or approval to open one).
