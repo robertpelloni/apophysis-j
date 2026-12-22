@@ -221,3 +221,10 @@
 - Edge CDP `:9222` probed read-only (shell + `web_fetch` 200 OK): 33 tabs; exactly 1 Muse tab `(3) Chat - Bobbi` at generic `https://muse.ai/` (no thread id). No apophysis-j thread context, so Muse.ai debate leg NOT posted per thread-context rule. Desktop Thinlet app has no web surface, so route crawl N/A.
 - Secrets: `api_key|secret_key|private_key` 0 hits in `src`/`pom.xml`/core docs; no values touched.
 - Open needs Robert (unchanged): live-vs-preview Mutate call, Phase-3 headless bootstrap decoupling, Muse.ai apophysis-j thread.
+
+## Loop 2026-12-22 — /loop 29m pass (shell recovered via escalated approval, live VERIFIED 02:39-05:00, docs-only)
+- Shell first BLOCKED (`sandbox enforcement unavailable: windows_elevated setup_required`), recovered via `require_escalated` minimal check. Git: `git fetch origin --prune` clean (HEAD in sync with origin/main), `git submodule update --init --recursive` clean (no submodules), fleet staging files left untracked.
+- Live VERIFIED 2026-12-22: `mvn -B verify` BUILD SUCCESS — 27/27 `@Test` across 13 files, 0 failures (02:18 min, finished 02:39:03-05:00). Headless E2E: `java -jar target/apophysis-j-2.10.31-jar-with-dependencies.jar --headless --in src/test/resources/test.flame --out <temp>.png` exit 0, 429-byte PNG, temp cleaned.
+- Edge CDP `:9222` probed read-only: 33 total tabs / 19 page tabs; exactly 1 Muse tab at generic `https://muse.ai/` (title `Muse`, no thread id). No apophysis-j thread context, so Muse.ai debate leg NOT posted per thread-context rule. Desktop Thinlet app has no web surface, so route crawl N/A.
+- Static: 27 `@Test` confirmed by search; `mutParamlist` (`Mutate.java:173`, `mutate.xml:138`) + `adjustParamlist` (`Adjust.java:186`, `adjust.xml:473`) present. Secrets: `api_key|secret_key|private_key` 0 hits in `src`/`pom.xml`/`.github`; no values touched.
+- Open needs Robert (unchanged): live-vs-preview Mutate call, Phase-3 headless bootstrap decoupling, Muse.ai apophysis-j thread.
